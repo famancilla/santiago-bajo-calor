@@ -42,7 +42,7 @@ Mediciones locales sin caché, no benchmarks universales: transferencia inicial 
 
 ## Cómo citar
 
-Mancilla Cofré, F. A. (2026). *Santiago bajo calor: observatorio territorial de vulnerabilidad térmica del Gran Santiago* (versión 1.3.0) [Aplicación web].
+Mancilla Cofré, F. A. (2026). Santiago bajo calor: observatorio territorial de vulnerabilidad térmica del Gran Santiago (versión 1.3.0) [Aplicación web]. https://famancilla.github.io/santiago-bajo-calor/.
 
 Añadir la URL pública y, si se consulta una versión concreta, su etiqueta o identificador de commit. GitHub puede ofrecer «Cite this repository» mediante `CITATION.cff`. No se ha asignado DOI. Al reutilizar datos o figuras deben reconocerse también los proveedores originales y respetarse sus licencias.
 
