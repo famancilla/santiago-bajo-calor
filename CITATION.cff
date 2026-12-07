@@ -1,0 +1,19 @@
+cff-version: 1.2.0
+message: "Si utilizas este proyecto, cítalo mediante los siguientes metadatos y reconoce también las fuentes de datos originales."
+title: "Santiago bajo calor: observatorio territorial de vulnerabilidad térmica del Gran Santiago"
+type: software
+authors:
+  - family-names: "Mancilla Cofré"
+    given-names: "Felipe Andrés"
+version: "1.3.0"
+abstract: "Aplicación WebGIS exploratoria de vulnerabilidad térmica, accesibilidad peatonal, autocorrelación espacial y simulación de refugios hipotéticos en 40 comunas del Gran Santiago."
+keywords:
+  - Chile
+  - Santiago
+  - vulnerabilidad térmica
+  - WebGIS
+  - estadística espacial
+  - accesibilidad peatonal
+
+repository-code: "https://github.com/famancilla/santiago-bajo-calor"
+license: MIT

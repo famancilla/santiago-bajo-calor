@@ -1,0 +1,128 @@
+{
+  "total": 61805,
+  "elegibles": 46443,
+  "calculadas": 44331,
+  "poblacion_elegible": 6647769.0,
+  "poblacion_calculada": 6166247.0,
+  "estados": {
+    "calculado": 44331,
+    "sin_poblacion_publicable_positiva": 15362,
+    "datos_incompletos": 2112
+  },
+  "faltantes_elegibles": {
+    "lst_med_c_media": 0,
+    "ndvi_med_media": 5,
+    "pct_60_mas": 0,
+    "pct_0_5": 0,
+    "pct_discapacidad_proxy": 0,
+    "pct_hacinamiento_proxy": 31,
+    "pct_irrecuperables_proxy": 31,
+    "acceso_min_indice": 2082
+  },
+  "cortes_quintiles": [
+    40.42480932580412,
+    47.649876309279435,
+    53.50218933828597,
+    59.80101709613788
+  ],
+  "clases": {
+    "1": 8867,
+    "5": 8866,
+    "4": 8866,
+    "2": 8866,
+    "3": 8866
+  },
+  "pca_componentes": 6,
+  "pca_varianza_explicada": 0.872007797857702,
+  "comparacion": [
+    {
+      "modelo": "base",
+      "spearman": 0.9999999999999999,
+      "coincidencia_top20": 1.0,
+      "coincidencia_umbral_base": 1.0,
+      "manzanas_top_propio": 8866,
+      "manzanas_sobre_umbral_base": 8866
+    },
+    {
+      "modelo": "exposicion",
+      "spearman": 0.955539708488443,
+      "coincidencia_top20": 0.8299120234604106,
+      "coincidencia_umbral_base": 0.8899165350778254,
+      "manzanas_top_propio": 8866,
+      "manzanas_sobre_umbral_base": 10205
+    },
+    {
+      "modelo": "sensibilidad",
+      "spearman": 0.9566158051296765,
+      "coincidencia_top20": 0.8336341078276562,
+      "coincidencia_umbral_base": 0.8364538687119333,
+      "manzanas_top_propio": 8866,
+      "manzanas_sobre_umbral_base": 8925
+    },
+    {
+      "modelo": "deficit",
+      "spearman": 0.9591757625332972,
+      "coincidencia_top20": 0.8376945635010151,
+      "coincidencia_umbral_base": 0.8376945635010151,
+      "manzanas_top_propio": 8866,
+      "manzanas_sobre_umbral_base": 8864
+    },
+    {
+      "modelo": "pca_exploratorio",
+      "spearman": 0.9892740307529901,
+      "coincidencia_top20": 0.9177757726144823,
+      "coincidencia_umbral_base": 0.8786374915407174,
+      "manzanas_top_propio": 8866,
+      "manzanas_sobre_umbral_base": 8255
+    }
+  ],
+  "denominadores_control_aritmetico": {
+    "pct_60_mas": {
+      "numerador": "n_edad_60_mas",
+      "denominador": "n_per",
+      "denominador_no_positivo_o_nulo": 15362,
+      "numerador_mayor_denominador": 0,
+      "discrepancias": 0
+    },
+    "pct_0_5": {
+      "numerador": "n_edad_0_5",
+      "denominador": "n_per",
+      "denominador_no_positivo_o_nulo": 15362,
+      "numerador_mayor_denominador": 0,
+      "discrepancias": 0
+    },
+    "pct_discapacidad_proxy": {
+      "numerador": "n_discapacidad",
+      "denominador": "n_per",
+      "denominador_no_positivo_o_nulo": 15362,
+      "numerador_mayor_denominador": 0,
+      "discrepancias": 0
+    },
+    "pct_hacinamiento_proxy": {
+      "numerador": "n_viv_hacinadas",
+      "denominador": "n_vp_ocupada",
+      "denominador_no_positivo_o_nulo": 15362,
+      "numerador_mayor_denominador": 0,
+      "discrepancias": 0
+    },
+    "pct_irrecuperables_proxy": {
+      "numerador": "n_viv_irrecuperables",
+      "denominador": "n_vp_ocupada",
+      "denominador_no_positivo_o_nulo": 15362,
+      "numerador_mayor_denominador": 0,
+      "discrepancias": 0
+    }
+  },
+  "tipologia_ndvi_mediana": 0.11931097898229912,
+  "tipologia_acceso_min": 10,
+  "advertencias": [
+    "Pesos iguales por dimensión y umbral PCA 80% son decisiones metodológicas propias.",
+    "Denominadores proxy reproducidos de fase 02; falta validación conceptual con diccionario INE.",
+    "Percentiles relativos a casos completos metropolitanos, no comparables directamente con puntuaciones piloto.",
+    "PCA exploratorio no causal ni sanitario.",
+    "Tipología complementaria: mediana NDVI relativa y 10 minutos, no estándares sanitarios.",
+    "Extremos mayores de 30 minutos señalados, no eliminados."
+  ],
+  "snapshot_osm": "2026-11-24T21:21:23Z",
+  "sha256_graphml": "4dc58b9e61247746af549f9b03b8e7c9693eb7888a386ebf209c910e954c2e69"
+}

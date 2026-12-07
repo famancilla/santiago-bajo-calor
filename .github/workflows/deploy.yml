@@ -1,0 +1,53 @@
+name: Publicar Santiago bajo calor
+on:
+  workflow_dispatch:
+    inputs:
+      autorizacion:
+        description: 'Escribe PUBLICAR solo tras aprobar licencias y difusión pública'
+        required: true
+        type: string
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+concurrency:
+  group: pages
+  cancel-in-progress: false
+jobs:
+  build:
+    if: inputs.autorizacion == 'PUBLICAR'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+      - run: npm ci
+      - run: npm test
+      - run: npm audit --omit=dev
+      - run: npm run build
+      - name: Verificar datos de publicación
+        run: |
+          test -s dist/index.html
+          test -s dist/data/manifest.json
+          test -s dist/data/atributos_web.json
+          test -s dist/data/manzanas.pmtiles
+          test -s dist/data/moran.json
+          test -s dist/data/moran_sensibilidad.json
+          test ! -e dist/data/areas_verdes.geojson
+          test -d dist/data/network
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: dist
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Desplegar
+        id: deployment
+        uses: actions/deploy-pages@v4

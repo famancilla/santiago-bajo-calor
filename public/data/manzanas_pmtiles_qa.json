@@ -1,0 +1,56 @@
+{
+  "source_sha256": "06e66685544aa7d53bcaa90fdcb6d88f80a5eba7d4f874b6f2e573910a2bf6de",
+  "pmtiles_sha256": "8513fc957c10d3fed87f66258a55e655b4c945e5dce02f3a6ea88c0abd87189f",
+  "bytes": 17426546,
+  "source_layer": "manzanas",
+  "levels": [
+    {
+      "zoom": 9,
+      "unique_rows": 57431,
+      "missing": 4374,
+      "pieces": 57432
+    },
+    {
+      "zoom": 10,
+      "unique_rows": 59673,
+      "missing": 2132,
+      "pieces": 66118
+    },
+    {
+      "zoom": 11,
+      "unique_rows": 61095,
+      "missing": 710,
+      "pieces": 66593
+    },
+    {
+      "zoom": 12,
+      "unique_rows": 61696,
+      "missing": 109,
+      "pieces": 68944
+    },
+    {
+      "zoom": 13,
+      "unique_rows": 61794,
+      "missing": 11,
+      "pieces": 70834
+    },
+    {
+      "zoom": 14,
+      "unique_rows": 61804,
+      "missing": 1,
+      "pieces": 74642
+    },
+    {
+      "zoom": 15,
+      "unique_rows": 61805,
+      "missing": 0,
+      "pieces": 82554
+    }
+  ],
+  "id_and_cut_match": true,
+  "gdal": [
+    3,
+    11,
+    4
+  ]
+}

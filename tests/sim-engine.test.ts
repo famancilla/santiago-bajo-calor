@@ -1,0 +1,8 @@
+import {test} from 'node:test';import assert from 'node:assert/strict';import {simulate} from '../src/analysis/sim-engine.ts';
+test('motor completo: ganancia positiva, cambio de umbral y origen fila cero',async()=>{
+ const files:Record<string,ArrayBufferLike>={reverse_indptr:new Uint32Array([0,0,1]).buffer,reverse_indices:new Uint32Array([0]).buffer,reverse_length:new Float64Array([100]).buffer,lonlat:new Float64Array([-70.6,-33.5,-70.599,-33.5]).buffer,origin_index:new Int32Array([0,1]).buffer};
+ const original=globalThis.fetch;globalThis.fetch=async(input)=>{const name=String(input).split('/').pop()!.replace('.bin','');return new Response(files[name] as ArrayBuffer)};
+ try{const p={root:'http://test/',n:2,edges:1,count:2,points:[[-70.599,-33.5]],threshold:5,snap:[54.8,0],pop:[85,20],base:[0,1],priority:[false,true],scope:[true,true],budget:1,objective:'population',origin:0};const r=await simulate(p);assert.equal(r.allNew,85);assert.equal(r.allAlready,20);assert.equal(r.total,85);assert.deepEqual(r.chosen,[0]);assert.equal(r.results[0].route.length,2);assert.ok(r.results[0].minutes<5);const r10=await simulate({...p,threshold:10});assert.equal(r10.allNew,85);const r15=await simulate({...p,threshold:15,base:[1,1]});assert.equal(r15.allNew,0);assert.equal(r15.allAlready,105);assert.deepEqual(r15.chosen,[]);const unknown=await simulate({...p,base:[null,1]});assert.equal(unknown.allUnknown,85);assert.equal(unknown.allNew,0);
+ globalThis.fetch=async()=>new Response('<!doctype html>',{headers:{'content-type':'text/html'}});await assert.rejects(simulate({...p,root:'http://missing/'}),/HTML/);
+ }finally{globalThis.fetch=original}
+});

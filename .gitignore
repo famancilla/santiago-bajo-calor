@@ -1,0 +1,33 @@
+node_modules/
+dist/
+.vite/
+.venv/
+__pycache__/
+*.pyc
+.idea/
+.env
+.env.*
+!.env.example
+*.bak
+*.zip
+*.osm.pbf
+*.graphml
+*.tif
+/data/
+
+# Archivos sustituidos por formatos optimizados
+/public/data/manzanas/
+/public/data/atributos.json
+
+# Bases geoespaciales originales
+*.gpkg
+
+# Archivos temporales del sistema
+Thumbs.db
+.DS_Store
+
+# Documentación de versiones intermedias
+/README_V*.md
+/README_parche_*.md
+
+/public/data/areas_verdes.geojson
